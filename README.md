@@ -2,9 +2,15 @@
 
 Software for mass isotopomer distribution analysis (MIDA), fractional synthesis, and protein turnover from stable-isotope mass spectrometry data.
 
-**[Download MIDAprot 2.0.0 for Windows x64](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/download/v2.0.0/MIDAprot-v2.0-Setup-x64.exe)** · [Release notes](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/tag/v2.0.0)
+## Download MIDAprot 2.1.0
 
-Run `MIDAprot-v2.0-Setup-x64.exe`, then open **MIDAprot** from the Windows Start menu. The installer includes Python and all required libraries. The application was tested on Windows 11 x64. A macOS release is planned.
+**[Windows x64 installer](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/download/v2.1.0/MIDAprot-v2.1-Setup-x64.exe)** · [Windows portable ZIP](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/download/v2.1.0/MIDAprot-v2.1-Windows-x64-Portable.zip) · [Release notes](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/tag/v2.1.0)
+
+Run the installer and launch MIDAprot from the Start menu, or extract the full portable ZIP and open `MIDAprot.exe`. Both include Python and the required libraries.
+
+**Build from source** — [Windows source](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/download/v2.1.0/MIDAprot_v2.1_Windows_Source.zip) · [macOS source](https://github.com/Hussein-A-Mohammed/MIDAprot/releases/download/v2.1.0/MIDAprot_v2.1_macOS_Source.zip)
+
+Use the platform-specific ZIPs above for application code, templates and build instructions. The macOS build is untested. No compiled macOS app is included.
 
 ## Try Quick MIDA
 
@@ -45,12 +51,14 @@ The **Run Log** shows processing stages and output locations. By default, Window
 
 ## Batch calculators
 
-Select an Excel workbook and choose the numerator and denominator in **Metric**. The calculator reads the available channels from the workbook. It accepts a measured ratio, individual channel columns, or an M0-first `EIx` vector.
+Select an Excel workbook and choose a single EM channel, a ratio, or **All**. For a single channel, set the denominator to **None**.
 
-- **MIDA-P** estimates body water enrichment. Include the molecular formula, n, `sorted_samples`, and `Precursor Neutral Mass`.
-- **MIDA-n** estimates the labile hydrogen count. Include the molecular formula and body water enrichment.
+- **MIDA-P** estimates body water enrichment. Include the molecular formula, n, `sorted_samples` and `Precursor Neutral Mass`. Individual ratios can use an existing measurement, channel columns or an M0-first `EIx` vector.
+- **MIDA-n** estimates the labile hydrogen count. Include the molecular formula and body water enrichment as a fraction. Ratios are calculated directly from `EIx`.
 
-Check the status column for each row. A missing measurement or a value outside the sampled curve can leave an estimate blank.
+**All** requires an M0-first `EIx` vector. It calculates every higher-ion/lower-ion pair. Four ions yield six ratios. Each input row stays on one row in the output worksheet, with measured ratios followed by the corresponding estimates.
+
+Multiple solutions appear in one cell separated by ` / `. MIDA-P excludes ambiguous results from pivot averages. A blank estimate can indicate missing data or no solution. Filenames include the metric and local processing time.
 
 ## Post-processing
 
